@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demonstração de Amor 🌸</title>
+  <style>
+    :root{
+      --bg1:#0f172a;
+      --bg2:#4f46e5;
+      --card:#0b1220cc;
+      --accent:#ff6b81;
+      --leaf:#2d6a4f;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(255,107,129,0.08), transparent),
+                  linear-gradient(120deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:2rem;color:#fff
+    }
+
+    .card{
+      width:min(760px,94vw);
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.6);
+      display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:center
+    }
+
+    /* area da flor */
+    .flower-wrap{display:flex;align-items:center;justify-content:center;padding:12px}
+    .flower{
+      position:relative;width:220px;height:260px;display:grid;place-items:start center;margin-top:10px
+    }
+
+    /* caule */
+    .stem{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;width:10px;height:160px;background:linear-gradient(#2b7a4a,#1f5a36);border-radius:6px}
+    .leaf{position:absolute;left:38%;bottom:60px;width:90px;height:50px;border-radius:60px 10px 60px 10px/50px 10px 50px 10px;background:linear-gradient(var(--leaf), #1f5138);transform:rotate(-25deg);box-shadow:inset -8px -6px 12px rgba(0,0,0,0.15)}
+
+    /* pétalas */
+    .petal{position:absolute;width:110px;height:110px;border-radius:60% 60% 60% 60%;background:linear-gradient(180deg,#ff9bb3,#ff6b81);transform-origin:50% 90%;box-shadow:0 6px 18px rgba(0,0,0,0.18)}
+    .petal.p1{top:18px;left:50%;transform:translateX(-50%) rotate(0deg) scale(.85)}
+    .petal.p2{top:70px;left:56%;transform:translateX(-50%) rotate(50deg)}
+    .petal.p3{top:70px;left:44%;transform:translateX(-50%) rotate(-50deg)}
+    .petal.p4{top:40px;left:66%;transform:translateX(-50%) rotate(95deg)}
+    .petal.p5{top:40px;left:34%;transform:translateX(-50%) rotate(-95deg)}
+
+    /* centro com coração */
+    .center{position:absolute;top:74px;left:50%;transform:translateX(-50%);width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 40% 30%, #ffd6e0, #ff9bb3);display:grid;place-items:center;box-shadow:0 8px 30px rgba(255,107,129,0.18)}
+    .heart{position:relative;width:46px;height:28px;transform:rotate(-45deg);}
+    .heart::before,.heart::after{content:'';position:absolute;left:0;top:0;width:28px;height:28px;background:#ff2d6a;border-radius:50%}
+    .heart::after{left:18px}
+
+    /* animações suaves */
+    @keyframes sway {0%{transform:translateX(-50%) rotate(-2deg)}50%{transform:translateX(-50%) rotate(2deg)}100%{transform:translateX(-50%) rotate(-2deg)}}
+    .flower{animation:sway 4.8s ease-in-out infinite}
+
+    @keyframes pulsePetal{0%{transform:scale(0.98)}50%{transform:scale(1.03)}100%{transform:scale(0.98)}}
+    .petal{animation:pulsePetal 3.6s ease-in-out infinite}
+
+    /* texto */
+    .content{padding:12px}
+    h1{margin:0 0 8px 0;font-size:1.6rem;letter-spacing:0.4px}
+    p.lead{margin:0 0 16px 0;opacity:0.95}
+
+    .message-box{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.03));padding:14px;border-radius:12px;margin-bottom:14px}
+
+    .reveal-btn{display:inline-block;padding:10px 14px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--accent),#ff4c6a);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(255,108,129,0.18)}
+    .reveal-btn:active{transform:translateY(1px)}
+
+    .love-text{margin-top:12px;font-size:1.05rem;line-height:1.45;opacity:0;transform:translateY(8px);transition:all .6s cubic-bezier(.22,.9,.22,1)}
+    .love-text.visible{opacity:1;transform:translateY(0)}
+
+    footer{font-size:0.8rem;opacity:0.8;margin-top:8px}
+
+    /* responsivo */
+    @media (max-width:720px){.card{grid-template-columns:1fr;gap:12px}.flower{width:180px;height:220px}}
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <section class="flower-wrap" aria-hidden="false">
+      <div class="flower" aria-hidden="true">
+        <div class="petal p1" style="filter:drop-shadow(0 8px 10px rgba(0,0,0,0.18))"></div>
+        <div class="petal p2"></div>
+        <div class="petal p3"></div>
+        <div class="petal p4"></div>
+        <div class="petal p5"></div>
+
+        <div class="center" aria-hidden="true">
+          <div class="heart" aria-hidden="true"></div>
+        </div>
+
+        <div class="stem" aria-hidden="true"></div>
+        <div class="leaf" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="content">
+      <h1>para vc msm sua fidida 💖</h1>
+      <p class="lead">Uma flor que não murcha — só para lembrar o quanto você é especial para mim.</p>
+
+      <div class="message-box">
+        <div>Toque no botão para revelar uma mensagem especial feita com carinho por mim ne!!:</div>
+        <button class="reveal-btn" id="reveal">Revelar mensagem</button>
+
+        <div id="loveText" class="love-text" aria-live="polite">
+          <strong>Eu te amo</strong> — isso msm, so me responde depois q tomar banho, fidida
+        </div>
+      </div>
+
+      <footer> <code></code>que nunca falte sono pra vc dormir </footer>
+    </section>
+  </main>
+
+  <script>
+    const btn = document.getElementById('reveal');
+    const love = document.getElementById('loveText');
+    let shown = false;
+    btn.addEventListener('click', ()=>{
+      shown = !shown;
+      if(shown){
+        love.classList.add('visible');
+        btn.textContent = 'Esconder mensagem';
+      } else {
+        love.classList.remove('visible');
+        btn.textContent = 'Revelar mensagem';
+      }
+    });
+
+    // pequena interação: clique duplo na flor faz piscar o coração
+    document.querySelector('.flower').addEventListener('dblclick', ()=>{
+      const heart = document.querySelector('.heart');
+      heart.animate([
+        {transform: 'scale(1) rotate(-45deg)'},
+        {transform: 'scale(1.3) rotate(-45deg)'},
+        {transform: 'scale(1) rotate(-45deg)'}
+      ], {duration:520, easing:'cubic-bezier(.22,.9,.22,1)'});
+    });
+  </script>
+</body>
+</html>
